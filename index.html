@@ -540,28 +540,54 @@
   .rc-creche-remarks-table {
     width: 100%;
     border-collapse: collapse;
+    margin-top: 10px;
     font-size: 18px;
     line-height: 1.38;
   }
+  .rc-creche-remarks-table th {
+    border: 1.5px solid #000;
+    padding: 8px 10px;
+    background: #001f6b;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    text-align: left;
+  }
+  .rc-creche-remarks-table th.cr-arrow-th {
+    text-align: center;
+    width: 7%;
+    padding: 8px 4px;
+  }
   .rc-creche-remarks-table td {
     border: 1.5px solid #000;
-    padding: 12px 10px;
+    padding: 11px 10px;
     vertical-align: middle;
   }
   .rc-creche-remarks-table td.cr-lbl {
-    width: 39%;
+    width: 37%;
     font-weight: 800;
     color: #1f3864;
     background: #f8fafc;
     text-align: left;
-    font-size: 16.5px;
+    font-size: 16px;
     text-transform: uppercase;
   }
+  .rc-creche-remarks-table td.cr-arrow {
+    width: 7%;
+    text-align: center;
+    font-weight: 900;
+    font-size: 20px;
+    color: #001f6b;
+    background: #f8fafc;
+    padding: 8px 4px;
+  }
   .rc-creche-remarks-table td.cr-val {
-    width: 61%;
+    width: 56%;
     font-weight: 700;
     color: #000;
-    font-size: 18.5px;
+    font-size: 18px;
   }
 
   .rc-teacher-row {
@@ -2258,36 +2284,50 @@ function buildReportCardHTML(stu, cfg) {
       <div class="rc-behav-section">
         <div class="rc-behav-title">PUPIL'S BEHAVIORAL REMARKS</div>
 
-        <table class="rc-att-table">
+        <table class="rc-creche-remarks-table">
+          <thead>
+            <tr>
+              <th>BEHAVIOR</th>
+              <th class="cr-arrow-th">&rarr;</th>
+              <th>DESCRIPTION</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cr-lbl">TEMPERAMENT &amp; SOCIALIZATION</td>
+              <td class="cr-arrow">&rarr;</td>
+              <td class="cr-val">${escapeHtml(stu.temperament)}</td>
+            </tr>
+            <tr>
+              <td class="cr-lbl">EMERGING STRENGTHS</td>
+              <td class="cr-arrow">&rarr;</td>
+              <td class="cr-val">${escapeHtml(stu.strengths)}</td>
+            </tr>
+            <tr>
+              <td class="cr-lbl">PLAY PREFERENCES</td>
+              <td class="cr-arrow">&rarr;</td>
+              <td class="cr-val">${escapeHtml(stu.playPreferences)}</td>
+            </tr>
+            <tr>
+              <td class="cr-lbl">CAREGIVER’S GENERAL REMARK</td>
+              <td class="cr-arrow">&rarr;</td>
+              <td class="cr-val">${escapeHtml(stu.caregiverRemark)}</td>
+            </tr>
+            <tr>
+              <td class="cr-lbl">HEADTEACHER’S / PROPRIETOR’S REMARK</td>
+              <td class="cr-arrow">&rarr;</td>
+              <td class="cr-val">${escapeHtml(stu.headteacherRemark)}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="rc-att-table" style="margin-top:14px; margin-bottom:4px;">
           <tr>
             <td class="rc-att-label" style="width:22%;">ATTENDANCE:</td>
             <td class="rc-att-val" style="width:14%;">${escapeHtml(stu.attendance)}</td>
             <td class="rc-att-label" style="width:15%;">OUT OF:</td>
             <td class="rc-att-val" style="width:14%;">${escapeHtml(cfg.outOf)}</td>
             <td class="rc-promo-box ${promoText ? '' : 'empty-promo'}" style="width:35%;">${promoText ? escapeHtml(promoText) : '&nbsp;'}</td>
-          </tr>
-        </table>
-
-        <table class="rc-creche-remarks-table">
-          <tr>
-            <td class="cr-lbl">TEMPERAMENT &amp; SOCIALIZATION</td>
-            <td class="cr-val">${escapeHtml(stu.temperament)}</td>
-          </tr>
-          <tr>
-            <td class="cr-lbl">EMERGING STRENGTHS</td>
-            <td class="cr-val">${escapeHtml(stu.strengths)}</td>
-          </tr>
-          <tr>
-            <td class="cr-lbl">PLAY PREFERENCES</td>
-            <td class="cr-val">${escapeHtml(stu.playPreferences)}</td>
-          </tr>
-          <tr>
-            <td class="cr-lbl">CAREGIVER’S GENERAL REMARK</td>
-            <td class="cr-val">${escapeHtml(stu.caregiverRemark)}</td>
-          </tr>
-          <tr>
-            <td class="cr-lbl">HEADTEACHER’S / PROPRIETOR’S REMARK</td>
-            <td class="cr-val">${escapeHtml(stu.headteacherRemark)}</td>
           </tr>
         </table>
       </div>
